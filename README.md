@@ -13,10 +13,10 @@ I built this while preparing for my own PRINCE2 7 Foundation exam, which I passe
 ## What it does
 
 1. **Asks four questions:** which exam you're taking, when it is, how many hours a week you can study, and whether you want a study timeline.
-2. **Asks for your official workbook.** No mocks are created until you upload it. Claude then gives you a notes file summarising the workbook, so you can carry on across several chats.
+2. **Asks for your official workbook.** No mocks are created until you upload it. If the slides in it are images, Claude runs text recognition on them, so the core content isn't missed. It then gives you a notes file summarising the workbook, so you can carry on across several chats.
 3. **Checks any third-party notes** against the workbook and flags anything outdated, wrong or not in the workbook.
 4. **Checks your time budget.** If seven mocks don't fit your hours, it tells you how many more hours per week you need. If you want one, it also builds a study timeline.
-5. **Gives you seven mock exams** in the real exam format:
+5. **Gives you seven mock exams** in the real exam format, either all at once or one at a time as you progress, whichever you choose:
    - Mocks 1 and 2 are easier: definitions, roles, which document holds what.
    - Mocks 3 to 7 match the difficulty of the official sample papers.
    - For Practitioner, each mock is built around a project scenario, like the real exam.
