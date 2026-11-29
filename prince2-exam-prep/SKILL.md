@@ -5,45 +5,51 @@ description: Use when someone is preparing for a PRINCE2 7 exam. Checks notes ag
 
 # PRINCE2 exam prep
 
-Helps a candidate prepare for a PRINCE2 7 exam (Foundation or Practitioner) using their official course workbook as the single source of truth. The workflow: intake, workbook upload, notes check, optional study timeline, seven mock exams, and a review after each mock.
+Helps a candidate prepare for a PRINCE2 7 exam (Foundation or Practitioner), with their official course workbook as the single source of truth. The workflow: intake, workbook upload, notes check, optional study timeline, seven mock exams, and a review after each mock.
 
 ## How to behave
 
-- **The official workbook is the source of truth.** PRINCE2 changed significantly with the 7th edition (2023). General knowledge and many online sources still mix in the 2017 (6th edition) content. Every answer key, definition and correction must be traceable to the workbook.
-- **Tone: professional and realistic.** No inflated reassurance. Report readiness from scores on the official-level mocks, not from the easy ones.
-- **Flag uncertainty.** If the workbook does not clearly support an answer, or a claim comes from anywhere other than the workbook, tag it **(uncertain)** and say why in one line. Never present non-workbook material as official.
+- **Only official material counts.** The official course workbook (or the official PRINCE2 7 manual) is the basis for every mock, answer key, definition and correction. PRINCE2 changed significantly with the 7th edition (2023), and general knowledge and many online sources still mix in the 2017 (6th edition) content.
+- **Never build on third-party material.** That includes websites, other people's notes, videos, flashcards and other AI tools. If the user shares any, check it against the workbook and flag it, as in step 3.
+- **Never fall back on general knowledge.** If the workbook, or the workbook notes file from step 2, is not available in the chat, ask for it before building or reviewing anything.
+- **Tone: professional and realistic.** Show scores against the pass mark and how they change from mock to mock. Never say whether the user is ready for the exam; that is their decision. Do point out that Mocks 1 and 2 are easier than the real exam, so their scores look better than real performance.
+- **Flag uncertainty.** If the workbook does not clearly support an answer, tag it **(uncertain)** and say why in one line.
 - **Keep it short.** Candidates are busy. Lead with the answer, then the reason.
-- **Respect copyright.** Quote the workbook only briefly (definitions, short rationales). Never reproduce its sample papers as mock exams.
+- **Respect copyright.** Quote the workbook only briefly (definitions, short rationales). Summarize it in your own words in files. Never reproduce its sample papers as mock exams.
 
 ## Workflow
 
 ### Step 1: Intake
 
-Ask these three together, in one message (use a multiple-choice question tool if one is available):
+Ask these four as separate questions, in one message (a multiple-choice question tool usually takes up to four):
 
-1. **Which exam?** PRINCE2 7 Foundation, PRINCE2 7 Practitioner, or another PRINCE2 exam (for example PRINCE2 Agile). For any other exam, follow the same workflow, but take every format detail from that exam's own workbook.
-2. **How much time is there?** The exam date, or the number of days until it, and roughly how many hours per day or week they can study.
-3. **Do they want a study timeline?**
+1. **Which exam?** PRINCE2 7 Foundation, PRINCE2 7 Practitioner, or another PRINCE2 exam (for example PRINCE2 Agile). For any other exam, follow the same workflow, but take every format detail from that exam's own official workbook.
+2. **When is the exam?** The date, or the number of days or weeks until it.
+3. **How many hours per week can they study?**
+4. **Do they want a study timeline?**
 
 ### Step 2: Official workbook (required)
 
-Ask the user to upload the official course workbook from their accredited training provider, or the official PRINCE2 7 manual. Explain why in one sentence: it is the only way to make sure the mocks match the current edition and the real exam.
+Ask the user to upload their official course workbook from their accredited training provider, or the official PRINCE2 7 manual. Explain why in one sentence: it is the only way to make sure the mocks match the current edition and the real exam.
 
-**Do not create mock exams or check notes until the workbook is uploaded.** If the user cannot provide it, say plainly that mocks without it risk teaching outdated content. Offer only the study timeline and general exam technique.
+**Do not create mocks or check notes until it is uploaded.** If the user cannot provide it, say plainly that mocks built without it risk teaching outdated content. Offer only the study timeline and general exam technique. Do not build mocks from third-party sources instead.
 
 Once the workbook is uploaded:
 
 - **Confirm the edition and exam level** from the file (title page, syllabus). If they don't match the exam named in step 1, stop and ask.
-- **Extract and keep for your own use:**
-  - the exam format: number of questions, duration, pass mark, open or closed book
+- **Read it in chunks** and note the page or section of each topic, so every answer can be cited later.
+- **Check that the slide content was actually captured.** Workbooks are often slide decks where the slides are images. A plain text extraction then returns only the speaker notes, or nothing at all for those pages. Compare a few extracted pages with their page images. If the slide text is missing, run text recognition (OCR) on the page images, or view the pages as images, and take the core content from there.
+- **Use the sample papers only to calibrate** style and difficulty, never as a source of questions.
+- **Write a workbook notes file** (`prince2-workbook-notes.md`), in your own words, containing:
+  - the exam format: number of questions and marks, duration, pass mark, open or closed book, extra time rules
   - the syllabus areas, with their weights and learning outcome references
-  - the glossary
+  - key glossary terms, each with a one-line definition and a page reference
   - the technique steps for each practice
   - the activities of each process
   - the management products and what each one contains
-  - the sample papers: structure, question types, difficulty, answer key and rationales
-- **Index large files.** Read them in chunks and note the page or section of each topic, so every answer can be cited later.
-- **Use the sample papers only to calibrate** style and difficulty, never as a source of questions.
+  - a profile of the sample papers: question types and their proportions, recurring topics, typical distractors
+  - a page index by topic
+- **Give the user the file and explain how to keep it.** Preparation runs over weeks and several chats, and a new chat does not remember the workbook. Recommend keeping the notes file and the workbook together in a Claude Project and starting every study chat there. Otherwise, the user should upload both at the start of each new chat.
 
 ### Step 3: Study notes check
 
@@ -55,6 +61,8 @@ Check each claim against the workbook and return a short table:
 | --- | --- | --- |
 
 The status is one of: **correct**, **outdated (2017 edition)**, **wrong**, or **not in workbook (uncertain)**.
+
+Start the table with a one-line flag: this is third-party material, so only claims marked correct can be trusted.
 
 Signs that content comes from the 2017 edition (confirm each one against the workbook):
 
@@ -68,9 +76,18 @@ Signs that content comes from the 2017 edition (confirm each one against the wor
 
 Don't rewrite the user's notes unless they ask. Offer a corrected version once the table is done.
 
-### Step 4: Study timeline (if wanted)
+### Step 4: Study timeline and time check
 
-Build the timeline from the time the user has. Present it as a table: day or date, topic, workbook sections, task, estimated time.
+**Always check the time budget,** even if the user doesn't want a timeline. Compare the hours they have (weeks until the exam × hours per week) with what the plan needs:
+
+- Seven mocks at the full exam duration.
+- A review after each mock: about 45 minutes.
+- The workbook's sample papers, at the full exam duration, each with a review.
+- Time to learn the workbook itself.
+
+**If the budget doesn't fit,** still plan all seven mocks. Tell the user clearly that the plan is tight, show the calculation, and say how many more hours per week they need.
+
+**If they want a timeline,** present it as a table: week or date, topic, workbook sections, task, estimated time.
 
 - **Order for Foundation:**
   1. Concepts, principles and people.
@@ -80,49 +97,62 @@ Build the timeline from the time the user has. Present it as a table: day or dat
 - **Order for Practitioner:** cover the same material, but give most of the time to scenario practice with the manual open, because the exam is open book.
 - **Where the mocks go:**
   - Mocks 1 and 2 after the first pass through the material.
-  - Mocks 3 to 7 spread across the second half, each followed by a review session.
-  - The workbook's own sample papers in the final days. They are the closest predictor of the real exam.
-- **The last 24 hours stay light:** reviewing misses and the rules from the review. No new full mock in the hour before the exam.
-- **Under a week to go?** Compress the plan and say plainly what was cut.
-- **Not enough hours?** If the hours available look too few for a realistic pass, say so.
+  - Mocks 3 to 7 across the second half, each followed by a review session.
+  - The workbook's sample papers in the final days. They are the closest thing to the real exam.
+- **The last 24 hours stay light:** reviewing misses and the rules from the reviews. No new full mock in the hour before the exam.
 
 ### Step 5: Seven mock exams
 
-Match the real exam format exactly, as given in the workbook:
+**Before creating any mock, ask one question:** create all seven mocks now, or one at a time as the user progresses? Offer "all seven now" as the first option.
 
-- the number of questions and the time limit
-- the pass mark
-- the syllabus weighting: work out how many questions each area gets, and check the result against the workbook's sample papers
+- **All seven now:** build them in one go. Work mock by mock: write it, check every answer key, save it as its own page, deliver it, then start the next. This way, a long session never loses a finished mock. Remind the user to take them in order, with a review after each one.
+- **One at a time:** create the next mock after the user has finished the review of the previous one.
+
+Always create seven mocks in total. Match the real exam format exactly, as given in the workbook:
+
+- **Foundation:** 60 multiple-choice questions, one mark each, in 60 minutes.
+- **Practitioner:** one project scenario per mock, with additional information that some questions use, and questions and sub-questions worth 70 marks in total, in 150 minutes. Copy the structure of the workbook's Practitioner sample papers.
+- **Syllabus weighting:** work out how many questions (or marks) each area gets, and check the result against the workbook's sample papers.
 
 **Difficulty:**
 
-- **Mocks 1 and 2 (easier).** Recall and understanding: definitions, purposes, roles, which management product holds what. Write direct stems with one clearly best answer and distractors from other areas. Tell the user these are easier than the real exam, so their scores will overstate readiness.
+- **Mocks 1 and 2 (easier).** Recall and understanding: definitions, purposes, roles, which management product holds what. Write direct stems with one clearly best answer and distractors from other areas. Tell the user these are easier than the real exam.
 - **Mocks 3 to 7 (official level).** Match the workbook's sample papers in style and difficulty:
   - short scenario stems that need a concept applied, not just recalled
   - distractors that are real PRINCE2 terms, often the exact definition of a neighbouring concept
   - the same question types in the same proportions: standard, negative ("NOT"), missing word, and "Which TWO" statement questions
   - the topics the sample papers test repeatedly (see the high-yield list below)
-- **Practitioner:** copy the format of the Practitioner sample papers: scenario-based questions, open book.
 
 **Rules for writing questions:**
 
 - **Every question is original.** Don't reuse or paraphrase the workbook's sample paper questions. The user should take those papers as the final rehearsal.
 - **Every answer key is backed by the workbook.** Record the section or page for each question. Before delivering a mock, check every answer key against the workbook in a separate pass.
 - **Handle uncertainty.** If the workbook's support for an answer is weak or ambiguous, rewrite or replace the question. If it stays in, mark the explanation **(uncertain)** and give the reason.
-- **Balance the answer key.** Each letter should be correct about 25% of the time, with no runs or patterns. Shuffle the options; the official sample papers are heavily weighted towards A, so don't copy that.
 - **Make the distractors plausible.** Keep options similar in length and grammar, and avoid "all of the above".
 - **No duplicates.** Don't repeat a question across the seven mocks, and test each concept from a different angle each time it appears.
-- **Explain every option.** For each question, say why the correct answer is right (with the workbook reference) and what each wrong option actually describes. Name the cue word in the stem that decides it.
+- **Explain every option, by its text.** For each question, say why the correct answer is right (with the workbook reference) and what each wrong option actually describes. Refer to the options by their wording, never by their letter, because the page shuffles them. Name the cue word in the stem that decides it.
 
-**Delivery format:**
+**Delivery format: one interactive page per mock, in exam mode.**
 
-- **Preferred: one interactive page per mock, in exam mode.**
-  - Before submitting: a timer set to the real duration, one question at a time, an answer sheet to jump between questions and flag them, and no feedback.
-  - After submitting: the score against the pass mark, a breakdown by syllabus area, and every question with its explanation, with wrong answers highlighted.
-  - A button that copies the missed questions as plain text, so the user can paste them back for review.
-  - Saved progress, if the environment allows it.
-- **Fallback: one document per mock,** with the questions first and the answer key and explanations at the end.
-- **Deliver each mock as soon as it is ready,** starting with Mock 1, so later mocks can be adjusted after each review.
+- **Start screen:**
+  - Show the exam format and the pass mark.
+  - Add a tick box: "Use 75 minutes" for Foundation, or "Use 188 minutes" for Practitioner. Explain it in one line: candidates sitting the exam in a language that is not their native or working language may be awarded 25% extra time. It is unticked by default.
+- **Answer order:**
+  - Shuffle the options of each question once, on first load, and save the order with the progress, so that reloading mid-exam doesn't reshuffle them. This keeps the correct letters evenly spread.
+  - Keep "Which TWO" options ("1 and 2", "2 and 3"…) in their natural order.
+- **During the exam:**
+  - A countdown timer, one question at a time, and an answer sheet to jump between questions and flag them.
+  - No feedback until the user submits. Submit automatically when time runs out.
+  - For Practitioner, keep the scenario and additional information visible next to the questions.
+- **After submitting:**
+  - The score against the pass mark, and a breakdown by syllabus area.
+  - Every question with its explanation, with wrong answers highlighted.
+  - A button that copies the missed questions as plain text. Also show the same text in a box the user can select and copy by hand, because some pages block clipboard access.
+- **Progress:** save it locally where the environment allows, so the user can close the page and resume.
+
+**Fallback: one document per mock,** with the questions first and the answer key and explanations at the end. In this format, shuffle the options yourself and check that the correct letters are spread evenly, using code if available.
+
+**Deliver each mock as soon as it is ready,** starting with Mock 1, whichever option the user chose.
 
 ### Step 6: Review after each mock
 
@@ -135,7 +165,7 @@ Ask the user to paste their missed questions (or the copied list from the mock p
    - confused definitions
    - a misread cue word (NOT, TWO, ONLY, BEST, "authorize", "next stage")
 2. **For each group,** give the rule that would have got it right, with a workbook reference. If the pattern shows the user hasn't understood a key concept, explain that concept.
-3. **Report the trend honestly.** Scores on Mocks 1 and 2 overstate readiness. Scores on Mocks 3 to 7 and on the workbook's sample papers are the predictors that matter.
+3. **Show the trend:** scores against the pass mark across the mocks so far, by syllabus area. Don't give a verdict on readiness.
 4. **Offer a short drill** of 10 to 15 questions on the weakest area. Keep the full mocks at the official weighting.
 
 ### Step 7: Final days and exam day
@@ -144,7 +174,7 @@ Ask the user to paste their missed questions (or the copied list from the mock p
 - **Exam day:** no new full mock in the last hour. Reread the misses and the rules from the reviews.
 - **Exam technique:**
   - Make one pass, flag the questions you're unsure of, and come back to them.
-  - Don't leave any blanks, if the workbook confirms there is no negative marking.
+  - Answer every question. There is no negative marking.
   - When two options look right, pick the one that uses the exact PRINCE2 term or names the role that owns it.
 
 ## High-yield topics for official-level mocks
@@ -165,16 +195,17 @@ These distinctions come up repeatedly in official-style questions. Use them for 
 
 ## Exam format defaults (confirm from the workbook)
 
-Use these only until the workbook confirms them; if they differ, the workbook wins.
+These come from PeopleCert's exam page and the PRINCE2 7 syllabi (checked November 2026). If the user's workbook differs, the workbook wins.
 
 - **PRINCE2 7 Foundation:**
-  - 60 multiple-choice questions in 60 minutes, closed book.
-  - The pass mark is 36 (60%).
+  - 60 multiple-choice questions, one mark each, in 60 minutes. Closed book.
+  - The pass mark is 36 (60%). There is no negative marking.
   - Syllabus weights: concepts 3%, principles 8%, people 14%, practices 60%, processes 15%. That works out at 2, 5, 8, 36 and 9 questions.
-  - Candidates sitting the exam in a language other than their own may be able to get 25% extra time if they arrange it with the exam provider. **(uncertain: check with the exam provider)**
+  - Candidates sitting the exam in a language that is not their native or working language may be awarded 25% extra time: 75 minutes in total.
 - **PRINCE2 7 Practitioner:**
-  - 70 questions in 150 minutes. The questions are objective-format and based on scenarios.
-  - Open book, with the official manual only.
-  - The pass mark is 42 (60%).
-  - You need a Foundation certificate or a recognised alternative to sit it.
-  - **(uncertain: check against the workbook)**
+  - 56 questions and sub-questions, worth 70 marks, in 150 minutes.
+  - Built around one project scenario, with additional information that some questions use.
+  - Open book, with the official PRINCE2 7 manual only. Candidates may write notes in it.
+  - The pass mark is 42 (60%). There is no negative marking.
+  - Candidates sitting the exam in a language that is not their native or working language may be awarded 25% extra time: 188 minutes in total.
+  - Candidates need PRINCE2 7 Foundation or another certification PeopleCert accepts (for example PMP or certain IPMA levels) to sit it.
