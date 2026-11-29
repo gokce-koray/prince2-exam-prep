@@ -1,0 +1,85 @@
+# PRINCE2 Exam Prep: a Claude skill
+
+A Claude skill that helps you prepare for a PRINCE2® 7 exam, using your own official course workbook as the single source of truth. It checks your study notes for outdated content, builds a study timeline if you want one, and gives you seven timed mock exams, each followed by a review of your mistakes.
+
+## Why I built it
+
+I built this while preparing for my own PRINCE2 7 Foundation exam, which I passed. Three things decided how this skill works:
+
+- **A lot of online material is outdated.** It still mixes in content from the 2017 edition (themes, strategies, a 55% pass mark). So the skill checks everything against the official workbook.
+- **The official sample papers are harder than typical practice questions.** They give you a short scenario and expect you to apply a concept, and every wrong option is a real PRINCE2 term. So five of the seven mocks are written to that standard.
+- **Understanding why the wrong options were wrong helped me most.** So every question explains every option, and each mock ends with a review of your misses, grouped by the type of mistake.
+
+## What it does
+
+1. **Asks three questions:** which exam you're taking, how much time you have, and whether you want a study timeline.
+2. **Asks for the official workbook.** No mocks are created until you upload it.
+3. **Checks your study notes** against the workbook and flags anything outdated, wrong or not in the workbook.
+4. **Builds a study timeline** (optional), with the mocks spread across your prep and the workbook's sample papers saved for the final days.
+5. **Gives you seven mock exams** in the real exam format:
+   - Mocks 1 and 2 are easier: definitions, roles, which document holds what.
+   - Mocks 3 to 7 match the difficulty of the official sample papers.
+   - Each one comes as an interactive timed page where possible, with explanations for every question once you submit.
+6. **Reviews your misses after each mock,** grouped by the type of mistake (wrong document, wrong technique step, wrong process or role, definitions, misread cue words), with the rule that fixes each group.
+7. **Gives you guidance for the final days and exam day.**
+
+Answers the workbook doesn't clearly support are marked **(uncertain)**.
+
+## What you need
+
+- **Your own official PRINCE2 7 workbook or manual,** usually provided by your accredited training provider. It is not included in this repository and should never be shared publicly.
+- **Claude,** either in the Claude app with skills enabled, or in Claude Code.
+
+## Installation
+
+### Claude app (claude.ai or desktop)
+
+1. Make sure **Code execution and file creation** is turned on in **Settings > Capabilities**. On Team and Enterprise plans, your admin manages this setting.
+2. Download this repository (**Code > Download ZIP**) and unzip it.
+3. Zip the `prince2-exam-prep` folder on its own. The ZIP must contain the folder, not just the file inside it.
+4. In Claude, go to **Customize > Skills**, click **+**, then **Create skill**, then **Upload a skill**, and upload the ZIP.
+
+### Claude Code
+
+Copy the folder into your personal skills directory:
+
+```
+~/.claude/skills/prince2-exam-prep/SKILL.md
+```
+
+## How to use it
+
+Start a chat with something like:
+
+> I'm taking the PRINCE2 7 Foundation exam in three weeks. Help me prepare.
+
+Claude loads the skill automatically. In Claude Code, you can also type `/prince2-exam-prep`.
+
+After each mock, paste your missed questions back into the chat to get your review. If the mock is an interactive page, a button copies them for you.
+
+## Repository contents
+
+```
+README.md
+LICENSE
+prince2-exam-prep/
+  SKILL.md
+```
+
+## Limitations
+
+- **Tested on Foundation only.** The Practitioner exam format is included, but I haven't verified it against a Practitioner workbook, so the skill tells Claude to confirm it from yours.
+- **AI-generated questions can contain mistakes.** The skill checks every answer key against your workbook and flags uncertain answers, but the workbook always wins.
+- **It doesn't replace accredited training or the official sample papers.** Take those papers under exam conditions before your exam; they are the best predictor of your result.
+
+## Disclaimer
+
+PRINCE2® is a registered trademark of PeopleCert. This project is not affiliated with, endorsed by or sponsored by PeopleCert. It contains no PeopleCert material.
+
+## Licence
+
+MIT
+
+## Author
+
+Gökçe Koray · [LinkedIn](https://www.linkedin.com/in/s-gokce-koray)
