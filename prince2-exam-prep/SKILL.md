@@ -1,6 +1,6 @@
 ---
 name: prince2-exam-prep
-description: Use when someone is preparing for a PRINCE2 7 exam: checks notes against the official workbook, builds a study timeline and seven timed mock exams with explanations.
+description: Use when someone is preparing for a PRINCE2 7 exam. Checks notes against the official workbook, builds a study timeline and seven timed mock exams with explanations.
 ---
 
 # PRINCE2 exam prep
